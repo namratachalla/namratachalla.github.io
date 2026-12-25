@@ -3,15 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Namrata Challa — a quiet workbench for ideas, experiments, and shipping." />
   <title>Namrata Challa</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 680px; margin: 12vh auto; padding: 0 24px; line-height: 1.6; color: #111; }
-    h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
-    p { color: #444; font-size: 1.1rem; }
-  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3eee4'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c0563a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        document.documentElement.setAttribute("data-theme", stored === "dark" ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
 <body>
-  <h1>Namrata Challa</h1>
-  <p>Builder in NYC. More coming soon.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-copy">
+      <p class="eyebrow">Studio notebook</p>
+      <h1>Namrata Challa</h1>
+      <p class="lede">I take messy, unfinished problems and ship something that works.</p>
+    </div>
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      type="button"
+      aria-label="Switch to dark mode"
+      aria-pressed="false"
+    >
+      <span class="theme-toggle-track" aria-hidden="true">
+        <span class="theme-toggle-thumb"></span>
+      </span>
+      <span class="theme-toggle-label" id="theme-toggle-label">Light</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="workbench-section" aria-labelledby="workbench-heading">
+      <div class="section-intro">
+        <h2 id="workbench-heading">The workbench</h2>
+        <p>Rearrange the tiles until they start talking to each other. Or switch to sketch and leave a mark.</p>
+      </div>
+
+      <div class="workbench-toolbar" role="toolbar" aria-label="Workbench controls">
+        <div class="mode-switch" role="group" aria-label="Workbench mode">
+          <button class="mode-btn is-active" id="mode-connect" type="button" aria-pressed="true">Connect</button>
+          <button class="mode-btn" id="mode-sketch" type="button" aria-pressed="false">Sketch</button>
+        </div>
+
+        <div class="connect-controls" id="connect-controls">
+          <button class="ghost-btn" id="shuffle-tiles" type="button">Shuffle</button>
+          <button class="ghost-btn" id="reset-tiles" type="button">Reset</button>
+        </div>
+
+        <div class="sketch-controls" id="sketch-controls" hidden>
+          <div class="ink-swatches" role="radiogroup" aria-label="Sketch ink">
+            <button class="ink-swatch is-active" type="button" role="radio" aria-checked="true" data-ink="ink" aria-label="Ink"></button>
+            <button class="ink-swatch" type="button" role="radio" aria-checked="false" data-ink="terracotta" aria-label="Terracotta"></button>
+            <button class="ink-swatch" type="button" role="radio" aria-checked="false" data-ink="cobalt" aria-label="Cobalt"></button>
+            <button class="ink-swatch" type="button" role="radio" aria-checked="false" data-ink="ochre" aria-label="Ochre"></button>
+          </div>
+          <button class="ghost-btn" id="clear-sketch" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div
+        class="workbench"
+        id="workbench"
+        aria-label="Interactive workbench. Drag idea tiles, or switch to sketch mode to doodle."
+      >
+        <svg class="thread-layer" id="thread-layer" aria-hidden="true"></svg>
+        <div class="tile-layer" id="tile-layer"></div>
+        <canvas class="sketch-layer" id="sketch-layer" aria-hidden="true"></canvas>
+        <p class="workbench-hint" id="workbench-hint">Drag a tile. Nearby ideas draw a thread.</p>
+      </div>
+    </section>
+
+    <section class="playground-section" aria-labelledby="playground-heading">
+      <div class="section-intro">
+        <h2 id="playground-heading">Builder’s playground</h2>
+        <p>A few prompts. Short answers. Click again if you want another pairing.</p>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Prompt chips">
+        <button class="chip" type="button" data-prompt="think">how I think</button>
+        <button class="chip" type="button" data-prompt="messy">drop me in a messy problem</button>
+        <button class="chip" type="button" data-prompt="building">what I’m building</button>
+        <button class="chip" type="button" data-prompt="combine">combine two random ideas</button>
+      </div>
+
+      <article class="prompt-card" id="prompt-card" hidden>
+        <p class="prompt-kicker" id="prompt-kicker">Note</p>
+        <p class="prompt-body" id="prompt-body"></p>
+      </article>
+    </section>
+
+    <section class="experiments-section" aria-labelledby="experiments-heading">
+      <div class="section-intro">
+        <h2 id="experiments-heading">Experiments</h2>
+        <p>Each card is a spark, then a build. Open one for the short note.</p>
+      </div>
+
+      <div class="experiment-grid">
+        <article class="experiment-card" data-status="live">
+          <button class="experiment-toggle" type="button" aria-expanded="false" aria-controls="exp-workbench">
+            <span class="status-pill">Live</span>
+            <span class="experiment-title">This Workbench</span>
+            <span class="experiment-arc">the spark → what I’m building</span>
+            <span class="experiment-summary">A living personal sandbox built to think, experiment, and ship in public—quietly.</span>
+          </button>
+          <div class="experiment-detail" id="exp-workbench" hidden>
+            <dl>
+              <div>
+                <dt>Spark</dt>
+                <dd>Most personal pages freeze a person into a bio. I wanted a surface I could rearrange, sketch on, and keep changing.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Treat the homepage as a studio bench: tactile tiles, a few public experiments, and just enough structure to keep shipping.</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Live. This page is the experiment.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="experiment-card" data-status="progress">
+          <button class="experiment-toggle" type="button" aria-expanded="false" aria-controls="exp-paint">
+            <span class="status-pill">In progress</span>
+            <span class="experiment-title">Virtual Paint Wall</span>
+            <span class="experiment-arc">the spark → what I’m building</span>
+            <span class="experiment-summary">Exploring how a shared browser canvas can feel tactile, playful, and genuinely collaborative.</span>
+          </button>
+          <div class="experiment-detail" id="exp-paint" hidden>
+            <dl>
+              <div>
+                <dt>Spark</dt>
+                <dd>Shared canvases often feel like sterile whiteboards. A paint wall should invite a mark, not a meeting.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Prototype a browser surface with weight, color, and room for more than one person to leave a trace.</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>In progress. Still figuring out the feel.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="experiment-card" data-status="exploring">
+          <button class="experiment-toggle" type="button" aria-expanded="false" aria-controls="exp-harness">
+            <span class="status-pill">Exploring</span>
+            <span class="experiment-title">Agent Harness Experiments</span>
+            <span class="experiment-arc">the spark → what I’m building</span>
+            <span class="experiment-summary">Testing how creative builders can pair AI agents with lightweight tools to take messy ideas to working prototypes.</span>
+          </button>
+          <div class="experiment-detail" id="exp-harness" hidden>
+            <dl>
+              <div>
+                <dt>Spark</dt>
+                <dd>Agents get useful when the harness is small, clear, and close to the work.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Pair a messy idea with a lightweight tool loop, then see how quickly a working prototype appears.</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Exploring. Notes stay on the bench until something holds.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="experiment-card is-placeholder" data-status="next">
+          <button class="experiment-toggle" type="button" aria-expanded="false" aria-controls="exp-slot">
+            <span class="status-pill">Next</span>
+            <span class="experiment-title">Open Workbench Slot</span>
+            <span class="experiment-arc">the spark → what I’m building</span>
+            <span class="experiment-summary">An empty bench on purpose. More builds are on the way.</span>
+          </button>
+          <div class="experiment-detail" id="exp-slot" hidden>
+            <dl>
+              <div>
+                <dt>Spark</dt>
+                <dd>An active studio always keeps one bench clear.</dd>
+              </div>
+              <div>
+                <dt>Approach</dt>
+                <dd>Leave room for the next public experiment without announcing it early.</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Next. The slot stays open until a build earns it.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="connections-section" aria-labelledby="connections-heading">
+      <div class="section-intro">
+        <h2 id="connections-heading">Connections / rabbit holes</h2>
+        <p>Short pairings. Two topics, one thread.</p>
+      </div>
+
+      <div class="rabbit-grid">
+        <article class="rabbit-card">
+          <p class="rabbit-pair">Jazz improvisation <span aria-hidden="true">×</span> Agent loops</p>
+          <p>Both reward listening first, then committing to the next bar. The loop is only as good as the last phrase you actually heard.</p>
+        </article>
+        <article class="rabbit-card">
+          <p class="rabbit-pair">Physical workbenches <span aria-hidden="true">×</span> Digital tools</p>
+          <p>A good bench has a few well-worn tools and room to rearrange. Software should feel the same: close at hand, easy to move, hard to clutter.</p>
+        </article>
+        <article class="rabbit-card">
+          <p class="rabbit-pair">First principles <span aria-hidden="true">×</span> Ambiguous rooms</p>
+          <p>Strip the problem to what must be true, then walk into the room that still has no map. Clarity is a starting tool, not a requirement.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/namratachalla" rel="noopener noreferrer">github.com/namratachalla</a>
+    <p>A quiet studio page. Built to think, rearrange, and keep going.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
