@@ -3,15 +3,607 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Namrata Challa — from the Bay Area to Jersey City. A small illustrated ride through how she thinks and builds." />
   <title>Namrata Challa</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 680px; margin: 12vh auto; padding: 0 24px; line-height: 1.6; color: #111; }
-    h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
-    p { color: #444; font-size: 1.1rem; }
-  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238fd0ea'/%3E%3Cpath d='M4 22h24' stroke='%23c0362c' stroke-width='2'/%3E%3Cpath d='M8 22V10m16 12V10' stroke='%23c0362c' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("journey-theme");
+        document.documentElement.setAttribute("data-theme", stored === "dark" ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
 <body>
-  <h1>Namrata Challa</h1>
-  <p>Builder in NYC. More coming soon.</p>
+  <a class="skip-link" href="#main">Skip to the ride</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <p class="kicker" id="kicker">Bay Area · now Jersey City</p>
+      <h1>Namrata Challa</h1>
+      <p class="tagline" id="tagline">A white Tesla, seven Bay stops, and the way I think while I build.</p>
+    </div>
+    <div class="mode-switch" role="group" aria-label="Choose a journey">
+      <button type="button" class="mode-btn" id="mode-bay" data-theme-set="light" aria-pressed="true">Bay Area ☀</button>
+      <button type="button" class="mode-btn" id="mode-nyc" data-theme-set="dark" aria-pressed="false">NYC ☾</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="stage" id="stage" aria-label="Illustrated journey">
+      <div class="sky" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="moon"></div>
+        <div class="stars"></div>
+        <div class="fog fog-a"></div>
+        <div class="fog fog-b"></div>
+      </div>
+
+      <div class="parallax hills" id="hills" aria-hidden="true">
+        <svg viewBox="0 0 1400 220" preserveAspectRatio="none">
+          <path d="M0 150 C120 90 220 170 340 120 C470 64 560 150 700 108 C840 66 960 150 1100 112 C1220 82 1320 140 1400 118 L1400 220 L0 220 Z" fill="#d7a24a"/>
+          <path d="M0 176 C160 130 280 190 430 150 C590 106 720 186 880 148 C1040 110 1180 178 1400 142 L1400 220 L0 220 Z" fill="#c4893a"/>
+          <path d="M0 198 C200 170 360 210 560 184 C780 154 980 208 1400 176 L1400 220 L0 220 Z" fill="#7e9a4a"/>
+        </svg>
+      </div>
+
+      <div class="parallax bay" id="bay" aria-hidden="true">
+        <svg viewBox="0 0 1400 90" preserveAspectRatio="none">
+          <path d="M0 20 C180 50 320 0 500 28 C700 58 860 8 1040 32 C1200 52 1320 18 1400 30 L1400 90 L0 90 Z" fill="#3d8fb5"/>
+          <path d="M0 42 C220 62 400 24 620 48 C860 74 1080 30 1400 50 L1400 90 L0 90 Z" fill="#2f7396" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <div class="parallax skyline" id="skyline" aria-hidden="true">
+        <svg viewBox="0 0 1400 260" preserveAspectRatio="none">
+          <g fill="#24344f">
+            <rect x="20" y="90" width="54" height="170"/>
+            <rect x="86" y="50" width="40" height="210"/>
+            <rect x="140" y="110" width="70" height="150"/>
+            <rect x="230" y="30" width="36" height="230"/>
+            <rect x="280" y="80" width="88" height="180"/>
+            <rect x="384" y="20" width="28" height="240"/>
+            <rect x="430" y="70" width="60" height="190"/>
+            <rect x="510" y="40" width="46" height="220"/>
+            <rect x="572" y="100" width="92" height="160"/>
+            <rect x="680" y="24" width="34" height="236"/>
+            <rect x="730" y="64" width="74" height="196"/>
+            <rect x="820" y="36" width="50" height="224"/>
+            <rect x="888" y="88" width="80" height="172"/>
+            <rect x="986" y="18" width="30" height="242"/>
+            <rect x="1032" y="72" width="66" height="188"/>
+            <rect x="1114" y="44" width="42" height="216"/>
+            <rect x="1172" y="96" width="90" height="164"/>
+            <rect x="1280" y="58" width="48" height="202"/>
+            <rect x="1340" y="84" width="60" height="176"/>
+          </g>
+          <g fill="#f0c56a" opacity="0.85">
+            <rect x="96" y="68" width="6" height="8"/><rect x="110" y="88" width="6" height="8"/>
+            <rect x="242" y="52" width="5" height="7"/><rect x="300" y="100" width="6" height="8"/>
+            <rect x="448" y="92" width="6" height="8"/><rect x="526" y="64" width="5" height="7"/>
+            <rect x="748" y="86" width="6" height="8"/><rect x="838" y="58" width="5" height="7"/>
+            <rect x="1050" y="94" width="6" height="8"/><rect x="1190" y="118" width="6" height="8"/>
+            <rect x="1296" y="80" width="5" height="7"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="landmark-strip" id="landmark-strip">
+        <!-- BAY AREA LANDMARKS -->
+        <article class="stop-scene bay-only" data-world="bay" data-stop="0">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Golden Gate Bridge">
+            <ellipse cx="210" cy="214" rx="190" ry="16" fill="#2f7396" opacity="0.35"/>
+            <path d="M18 168 C70 150 110 150 148 168" fill="none" stroke="#c0362c" stroke-width="3"/>
+            <path d="M272 168 C310 150 350 150 402 168" fill="none" stroke="#c0362c" stroke-width="3"/>
+            <path d="M148 78 C190 128 230 128 272 78" fill="none" stroke="#c0362c" stroke-width="3.2"/>
+            <path d="M148 92 C190 136 230 136 272 92" fill="none" stroke="#a82e26" stroke-width="1.4"/>
+            <g stroke="#c0362c" stroke-width="1.1">
+              <line x1="168" y1="108" x2="168" y2="168"/>
+              <line x1="188" y1="122" x2="188" y2="168"/>
+              <line x1="210" y1="128" x2="210" y2="168"/>
+              <line x1="232" y1="122" x2="232" y2="168"/>
+              <line x1="252" y1="108" x2="252" y2="168"/>
+              <line x1="78" y1="160" x2="78" y2="168"/>
+              <line x1="108" y1="156" x2="108" y2="168"/>
+              <line x1="312" y1="156" x2="312" y2="168"/>
+              <line x1="342" y1="160" x2="342" y2="168"/>
+            </g>
+            <rect x="28" y="166" width="364" height="10" rx="1" fill="#8d2a24"/>
+            <rect x="28" y="176" width="364" height="5" fill="#6e211c"/>
+            <g fill="#c0362c">
+              <rect x="136" y="62" width="24" height="114"/>
+              <rect x="260" y="62" width="24" height="114"/>
+              <rect x="132" y="54" width="32" height="12" rx="1"/>
+              <rect x="256" y="54" width="32" height="12" rx="1"/>
+              <rect x="140" y="42" width="16" height="14"/>
+              <rect x="264" y="42" width="16" height="14"/>
+            </g>
+            <g fill="#8d2a24">
+              <rect x="136" y="86" width="24" height="5"/>
+              <rect x="136" y="112" width="24" height="5"/>
+              <rect x="136" y="138" width="24" height="5"/>
+              <rect x="260" y="86" width="24" height="5"/>
+              <rect x="260" y="112" width="24" height="5"/>
+              <rect x="260" y="138" width="24" height="5"/>
+            </g>
+            <rect x="142" y="70" width="12" height="16" fill="#f3d2a2" opacity="0.35"/>
+            <rect x="266" y="70" width="12" height="16" fill="#f3d2a2" opacity="0.35"/>
+            <g class="fog-wisps" fill="#f7fbff" opacity="0.42">
+              <ellipse cx="48" cy="150" rx="46" ry="8"/>
+              <ellipse cx="96" cy="164" rx="38" ry="7"/>
+              <ellipse cx="338" cy="152" rx="50" ry="8"/>
+              <ellipse cx="292" cy="168" rx="40" ry="7"/>
+              <ellipse cx="210" cy="182" rx="70" ry="7"/>
+            </g>
+          </svg>
+        </article>
+
+        <article class="stop-scene bay-only" data-world="bay" data-stop="1">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Coit Tower on Telegraph Hill">
+            <path d="M20 214 C80 150 140 168 210 132 C280 168 340 150 400 214 Z" fill="#8faf5a"/>
+            <path d="M40 214 C110 176 160 188 210 160 C270 190 330 176 390 214 Z" fill="#6f9344"/>
+            <g fill="#2f4a32">
+              <ellipse cx="78" cy="176" rx="10" ry="28"/>
+              <rect x="75" y="196" width="6" height="18"/>
+              <ellipse cx="112" cy="184" rx="8" ry="22"/>
+              <rect x="109" y="200" width="5" height="14"/>
+              <ellipse cx="318" cy="178" rx="11" ry="30"/>
+              <rect x="315" y="200" width="6" height="16"/>
+              <ellipse cx="352" cy="188" rx="8" ry="22"/>
+              <rect x="349" y="204" width="5" height="12"/>
+            </g>
+            <rect x="176" y="58" width="68" height="128" rx="4" fill="#f3efe4"/>
+            <rect x="170" y="50" width="80" height="14" rx="3" fill="#e7e0d0"/>
+            <path d="M186 50 C186 28 234 28 234 50" fill="#efe8d8"/>
+            <rect x="198" y="22" width="24" height="12" rx="2" fill="#e4dccb"/>
+            <g stroke="#d5ccba" stroke-width="2">
+              <line x1="188" y1="68" x2="188" y2="180"/>
+              <line x1="200" y1="68" x2="200" y2="180"/>
+              <line x1="212" y1="68" x2="212" y2="180"/>
+              <line x1="224" y1="68" x2="224" y2="180"/>
+              <line x1="236" y1="68" x2="236" y2="180"/>
+            </g>
+            <g fill="#7f93a8">
+              <rect x="192" y="78" width="8" height="12" rx="1"/>
+              <rect x="212" y="78" width="8" height="12" rx="1"/>
+              <rect x="192" y="104" width="8" height="12" rx="1"/>
+              <rect x="212" y="104" width="8" height="12" rx="1"/>
+              <rect x="192" y="130" width="8" height="12" rx="1"/>
+              <rect x="212" y="130" width="8" height="12" rx="1"/>
+            </g>
+            <rect x="168" y="184" width="84" height="10" fill="#d9d0be"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene bay-only" data-world="bay" data-stop="2">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Ghirardelli Square">
+            <rect x="48" y="198" width="324" height="18" fill="#c9b79a"/>
+            <rect x="70" y="92" width="280" height="108" fill="#8d3d2c"/>
+            <rect x="70" y="92" width="280" height="10" fill="#6f2f22"/>
+            <g fill="#f0d7b0">
+              <rect x="88" y="116" width="28" height="36"/>
+              <rect x="128" y="116" width="28" height="36"/>
+              <rect x="168" y="116" width="28" height="36"/>
+              <rect x="224" y="116" width="28" height="36"/>
+              <rect x="264" y="116" width="28" height="36"/>
+              <rect x="304" y="116" width="28" height="36"/>
+              <rect x="88" y="162" width="28" height="28"/>
+              <rect x="128" y="162" width="28" height="28"/>
+              <rect x="264" y="162" width="28" height="28"/>
+              <rect x="304" y="162" width="28" height="28"/>
+            </g>
+            <rect x="188" y="150" width="44" height="50" fill="#5c281c"/>
+            <rect x="176" y="58" width="68" height="36" fill="#7a3426"/>
+            <circle cx="210" cy="76" r="12" fill="#f4efe4"/>
+            <circle cx="210" cy="76" r="9" fill="none" stroke="#8d3d2c" stroke-width="1.5"/>
+            <line x1="210" y1="76" x2="210" y2="70" stroke="#8d3d2c" stroke-width="1.4"/>
+            <line x1="210" y1="76" x2="216" y2="78" stroke="#8d3d2c" stroke-width="1.4"/>
+            <rect x="96" y="40" width="228" height="28" rx="3" fill="#f7f1e4"/>
+            <text x="210" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#8d3d2c" letter-spacing="2.4">GHIRARDELLI</text>
+            <rect x="70" y="86" width="280" height="6" fill="#c9a36a"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene bay-only" data-world="bay" data-stop="3">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Chase Center">
+            <ellipse cx="210" cy="208" rx="156" ry="14" fill="#2f7396" opacity="0.28"/>
+            <path d="M46 176 C58 92 150 62 210 62 C270 62 362 92 374 176 Z" fill="#c5d5e2"/>
+            <path d="M62 176 C78 108 156 82 210 82 C264 82 342 108 358 176 Z" fill="#8eabc0"/>
+            <path d="M78 150 C120 118 300 118 342 150 L342 176 L78 176 Z" fill="#6f8ea4"/>
+            <path d="M70 142 C118 112 302 112 350 142" fill="none" stroke="#f4f8fb" stroke-width="5"/>
+            <path d="M86 124 C132 98 288 98 334 124" fill="none" stroke="#e7f1f7" stroke-width="3.5"/>
+            <path d="M104 108 C146 88 274 88 316 108" fill="none" stroke="#d5e6f0" stroke-width="2.5"/>
+            <rect x="52" y="174" width="316" height="26" rx="3" fill="#4e6576"/>
+            <g fill="#d7e6f2" opacity="0.85">
+              <rect x="78" y="181" width="28" height="12" rx="1"/>
+              <rect x="114" y="181" width="28" height="12" rx="1"/>
+              <rect x="278" y="181" width="28" height="12" rx="1"/>
+              <rect x="314" y="181" width="28" height="12" rx="1"/>
+            </g>
+            <rect x="184" y="178" width="52" height="22" fill="#243746"/>
+            <rect x="196" y="70" width="28" height="8" rx="2" fill="#e8eef3"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene bay-only" data-world="bay" data-stop="4">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Levi's Stadium">
+            <ellipse cx="196" cy="206" rx="150" ry="16" fill="#6f9344" opacity="0.35"/>
+            <ellipse cx="196" cy="168" rx="138" ry="42" fill="#cfc8bb"/>
+            <ellipse cx="196" cy="164" rx="112" ry="30" fill="#8f1d2c"/>
+            <ellipse cx="196" cy="164" rx="78" ry="18" fill="#3f7a3a"/>
+            <path d="M70 150 C90 118 300 118 322 150" fill="none" stroke="#ece7dc" stroke-width="8"/>
+            <rect x="300" y="58" width="52" height="120" fill="#d8dde3"/>
+            <rect x="308" y="68" width="36" height="18" fill="#8fb4cc"/>
+            <rect x="308" y="94" width="36" height="18" fill="#8fb4cc"/>
+            <rect x="308" y="120" width="36" height="18" fill="#8fb4cc"/>
+            <rect x="308" y="146" width="36" height="18" fill="#8fb4cc"/>
+            <rect x="296" y="50" width="60" height="10" fill="#b7c0c8"/>
+            <rect x="78" y="176" width="236" height="16" fill="#b7b1a4"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene bay-only" data-world="bay" data-stop="5">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="SAP Center">
+            <g fill="#2f4a32">
+              <rect x="62" y="168" width="6" height="40"/>
+              <ellipse cx="65" cy="156" rx="16" ry="22"/>
+              <rect x="348" y="172" width="6" height="36"/>
+              <ellipse cx="351" cy="160" rx="15" ry="20"/>
+            </g>
+            <path d="M70 178 C86 112 150 86 210 84 C278 82 336 118 350 178 Z" fill="#8aa0ad"/>
+            <path d="M92 178 C108 128 156 108 210 106 C268 104 314 132 328 178 Z" fill="#6d8796"/>
+            <path d="M118 112 C156 78 214 70 268 92 C292 102 312 118 324 136 C286 108 230 96 176 108 C148 114 128 122 118 112 Z" fill="#9bb0bb"/>
+            <path d="M176 78 C198 48 236 52 252 86 C228 74 198 74 176 78 Z" fill="#7f97a4"/>
+            <rect x="86" y="174" width="248" height="24" rx="3" fill="#4f6572"/>
+            <g fill="#d5e4ee" opacity="0.7">
+              <rect x="112" y="182" width="18" height="10"/>
+              <rect x="140" y="182" width="18" height="10"/>
+              <rect x="262" y="182" width="18" height="10"/>
+              <rect x="290" y="182" width="18" height="10"/>
+            </g>
+            <rect x="188" y="180" width="44" height="18" fill="#2c3d48"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene bay-only" data-world="bay" data-stop="6">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="The Tech Interactive">
+            <rect x="54" y="198" width="312" height="16" fill="#d7c4a4"/>
+            <rect x="78" y="78" width="264" height="122" fill="#f4f1ea"/>
+            <polygon points="78,78 150,46 150,200 78,200" fill="#1f7fbf"/>
+            <polygon points="150,46 214,78 214,200 150,200" fill="#f08a2a"/>
+            <polygon points="214,78 286,40 286,200 214,200" fill="#1f7fbf"/>
+            <polygon points="286,40 342,78 342,200 286,200" fill="#f08a2a"/>
+            <rect x="168" y="118" width="36" height="82" fill="#2b3340"/>
+            <g fill="#f7fbff" opacity="0.85">
+              <rect x="96" y="100" width="18" height="22"/>
+              <rect x="96" y="134" width="18" height="22"/>
+              <rect x="232" y="100" width="18" height="22"/>
+              <rect x="258" y="100" width="18" height="22"/>
+              <rect x="232" y="134" width="18" height="22"/>
+              <rect x="304" y="108" width="18" height="22"/>
+            </g>
+            <rect x="78" y="70" width="264" height="8" fill="#e7e1d4"/>
+          </svg>
+        </article>
+
+        <!-- NYC LANDMARKS -->
+        <article class="stop-scene nyc-only" data-world="nyc" data-stop="0">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="World Trade Center and the Oculus">
+            <rect x="292" y="28" width="28" height="176" fill="#d9e2ee"/>
+            <polygon points="306,8 314,28 298,28" fill="#eef3fa"/>
+            <rect x="303" y="8" width="6" height="22" fill="#f7fbff"/>
+            <g fill="#8aa0b8" opacity="0.55">
+              <rect x="298" y="44" width="16" height="4"/>
+              <rect x="298" y="60" width="16" height="4"/>
+              <rect x="298" y="76" width="16" height="4"/>
+              <rect x="298" y="92" width="16" height="4"/>
+              <rect x="298" y="108" width="16" height="4"/>
+              <rect x="298" y="124" width="16" height="4"/>
+              <rect x="298" y="140" width="16" height="4"/>
+            </g>
+            <path d="M48 196 C70 92 150 78 196 196" fill="#f4f7fb"/>
+            <path d="M196 196 C242 78 322 92 344 196" fill="#e7eef6"/>
+            <g fill="none" stroke="#c5d2e0" stroke-width="2">
+              <path d="M78 196 C92 120 140 108 176 196"/>
+              <path d="M108 196 C118 136 150 128 176 196"/>
+              <path d="M216 196 C230 128 268 120 292 196"/>
+              <path d="M216 196 C236 136 262 130 284 196"/>
+            </g>
+            <ellipse cx="196" cy="198" rx="150" ry="12" fill="#cfd8e4"/>
+            <rect x="70" y="196" width="252" height="10" fill="#9aabbd"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene nyc-only" data-world="nyc" data-stop="1">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Chinatown lanterns and pagoda roofs">
+            <rect x="54" y="118" width="120" height="86" fill="#6d2430"/>
+            <rect x="246" y="126" width="120" height="78" fill="#5a1e2a"/>
+            <path d="M40 118 L114 78 L188 118 Z" fill="#c43b3b"/>
+            <path d="M232 126 L306 88 L380 126 Z" fill="#b43333"/>
+            <path d="M58 118 L114 90 L170 118" fill="none" stroke="#f0c56a" stroke-width="2"/>
+            <rect x="96" y="150" width="36" height="54" fill="#2a1218"/>
+            <g>
+              <line x1="78" y1="70" x2="78" y2="96" stroke="#f0c56a" stroke-width="1.5"/>
+              <ellipse cx="78" cy="108" rx="12" ry="16" fill="#e23b3b"/>
+              <ellipse cx="78" cy="108" rx="7" ry="10" fill="#ff7a4a"/>
+              <line x1="150" y1="64" x2="150" y2="92" stroke="#f0c56a" stroke-width="1.5"/>
+              <ellipse cx="150" cy="104" rx="12" ry="16" fill="#e23b3b"/>
+              <ellipse cx="150" cy="104" rx="7" ry="10" fill="#ff7a4a"/>
+              <line x1="268" y1="72" x2="268" y2="98" stroke="#f0c56a" stroke-width="1.5"/>
+              <ellipse cx="268" cy="110" rx="12" ry="16" fill="#e23b3b"/>
+              <line x1="336" y1="68" x2="336" y2="96" stroke="#f0c56a" stroke-width="1.5"/>
+              <ellipse cx="336" cy="108" rx="12" ry="16" fill="#e23b3b"/>
+            </g>
+            <rect x="188" y="132" width="54" height="22" rx="2" fill="#1a1020"/>
+            <text x="215" y="148" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#ff5d8f">OPEN</text>
+            <rect x="70" y="168" width="22" height="16" fill="#f0c56a" opacity="0.8"/>
+            <rect x="136" y="168" width="22" height="16" fill="#7ad0ff" opacity="0.75"/>
+            <rect x="268" y="164" width="22" height="16" fill="#f0c56a" opacity="0.8"/>
+            <rect x="318" y="164" width="22" height="16" fill="#ff7ab0" opacity="0.75"/>
+            <rect x="48" y="202" width="324" height="10" fill="#2a2430"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene nyc-only" data-world="nyc" data-stop="2">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Flatiron Building">
+            <path d="M210 14 C222 14 232 28 238 48 L286 206 L134 206 L182 48 C188 28 198 14 210 14 Z" fill="#d8c7a4"/>
+            <path d="M210 14 C222 14 232 28 238 48 L286 206 L210 206 Z" fill="#c4b08c"/>
+            <path d="M186 52 L234 52 L228 70 L192 70 Z" fill="#e7d7b4"/>
+            <rect x="176" y="78" width="68" height="6" fill="#b7a27e"/>
+            <g fill="#5d6d7c">
+              <rect x="198" y="92" width="9" height="12"/>
+              <rect x="214" y="92" width="9" height="12"/>
+              <rect x="188" y="114" width="9" height="12"/>
+              <rect x="204" y="114" width="9" height="12"/>
+              <rect x="220" y="114" width="9" height="12"/>
+              <rect x="178" y="136" width="9" height="12"/>
+              <rect x="194" y="136" width="9" height="12"/>
+              <rect x="210" y="136" width="9" height="12"/>
+              <rect x="226" y="136" width="9" height="12"/>
+              <rect x="168" y="158" width="9" height="12"/>
+              <rect x="184" y="158" width="9" height="12"/>
+              <rect x="200" y="158" width="9" height="12"/>
+              <rect x="216" y="158" width="9" height="12"/>
+              <rect x="232" y="158" width="9" height="12"/>
+              <rect x="158" y="180" width="9" height="12"/>
+              <rect x="176" y="180" width="9" height="12"/>
+              <rect x="194" y="180" width="9" height="12"/>
+              <rect x="212" y="180" width="9" height="12"/>
+              <rect x="230" y="180" width="9" height="12"/>
+              <rect x="248" y="180" width="9" height="12"/>
+            </g>
+            <g fill="#f0c56a" opacity="0.92">
+              <rect x="204" y="114" width="9" height="12"/>
+              <rect x="194" y="136" width="9" height="12"/>
+              <rect x="216" y="158" width="9" height="12"/>
+              <rect x="230" y="180" width="9" height="12"/>
+            </g>
+            <rect x="134" y="206" width="152" height="10" fill="#8d7b5c"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene nyc-only" data-world="nyc" data-stop="3">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Chelsea Market">
+            <rect x="48" y="78" width="324" height="128" fill="#8a4030"/>
+            <rect x="48" y="78" width="324" height="12" fill="#6c3024"/>
+            <g fill="#f0c56a">
+              <path d="M72 206 L72 132 A22 22 0 0 1 116 132 L116 206 Z"/>
+              <path d="M132 206 L132 132 A22 22 0 0 1 176 132 L176 206 Z"/>
+              <path d="M192 206 L192 132 A22 22 0 0 1 236 132 L236 206 Z"/>
+              <path d="M252 206 L252 132 A22 22 0 0 1 296 132 L296 206 Z"/>
+              <path d="M312 206 L312 132 A22 22 0 0 1 356 132 L356 206 Z"/>
+            </g>
+            <g fill="#d9843a" opacity="0.55">
+              <path d="M80 206 L80 140 A14 14 0 0 1 108 140 L108 206 Z"/>
+              <path d="M200 206 L200 140 A14 14 0 0 1 228 140 L228 206 Z"/>
+              <path d="M320 206 L320 140 A14 14 0 0 1 348 140 L348 206 Z"/>
+            </g>
+            <rect x="156" y="92" width="108" height="22" rx="2" fill="#f4efe4"/>
+            <text x="210" y="107" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#8a4030" letter-spacing="0.4">CHELSEA MARKET</text>
+            <rect x="48" y="206" width="324" height="10" fill="#5a2a20"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene nyc-only" data-world="nyc" data-stop="4">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="The Vessel">
+            <g fill="none" stroke="#c9844a" stroke-width="7" stroke-linejoin="round">
+              <polygon points="210,36 268,78 248,132 172,132 152,78"/>
+              <polygon points="210,78 286,118 258,176 162,176 134,118"/>
+              <polygon points="210,124 304,164 268,214 152,214 116,164"/>
+            </g>
+            <g fill="none" stroke="#e0a86a" stroke-width="3">
+              <line x1="210" y1="36" x2="210" y2="214"/>
+              <line x1="152" y1="78" x2="268" y2="132"/>
+              <line x1="268" y1="78" x2="152" y2="132"/>
+              <line x1="134" y1="118" x2="286" y2="176"/>
+              <line x1="286" y1="118" x2="134" y2="176"/>
+              <line x1="116" y1="164" x2="304" y2="214"/>
+              <line x1="304" y1="164" x2="116" y2="214"/>
+            </g>
+            <ellipse cx="210" cy="220" rx="110" ry="10" fill="#3a2a22"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene nyc-only" data-world="nyc" data-stop="5">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Empire State Building">
+            <rect x="168" y="118" width="84" height="92" fill="#c9c2b2"/>
+            <rect x="180" y="86" width="60" height="34" fill="#d5cebe"/>
+            <rect x="190" y="62" width="40" height="26" fill="#ddd6c8"/>
+            <rect x="198" y="42" width="24" height="22" fill="#e7e0d2"/>
+            <rect x="206" y="18" width="8" height="26" fill="#f0c56a"/>
+            <polygon points="210,8 216,18 204,18" fill="#f7e2a0"/>
+            <g fill="#5c6774">
+              <rect x="178" y="130" width="8" height="10"/>
+              <rect x="194" y="130" width="8" height="10"/>
+              <rect x="210" y="130" width="8" height="10"/>
+              <rect x="226" y="130" width="8" height="10"/>
+              <rect x="178" y="150" width="8" height="10"/>
+              <rect x="194" y="150" width="8" height="10"/>
+              <rect x="210" y="150" width="8" height="10"/>
+              <rect x="226" y="150" width="8" height="10"/>
+              <rect x="178" y="170" width="8" height="10"/>
+              <rect x="194" y="170" width="8" height="10"/>
+              <rect x="210" y="170" width="8" height="10"/>
+              <rect x="226" y="170" width="8" height="10"/>
+            </g>
+            <g fill="#f0c56a">
+              <rect x="194" y="150" width="8" height="10"/>
+              <rect x="210" y="170" width="8" height="10"/>
+              <rect x="186" y="96" width="7" height="9"/>
+              <rect x="214" y="96" width="7" height="9"/>
+              <rect x="198" y="70" width="6" height="8"/>
+              <rect x="214" y="70" width="6" height="8"/>
+            </g>
+            <rect x="156" y="208" width="108" height="10" fill="#8d8678"/>
+          </svg>
+        </article>
+
+        <article class="stop-scene nyc-only" data-world="nyc" data-stop="6">
+          <svg class="landmark" viewBox="0 0 420 250" role="img" aria-label="Times Square billboards">
+            <rect x="36" y="70" width="70" height="136" fill="#1a2233"/>
+            <rect x="118" y="48" width="86" height="158" fill="#151c2b"/>
+            <rect x="216" y="62" width="78" height="144" fill="#1a2233"/>
+            <rect x="306" y="84" width="78" height="122" fill="#151c2b"/>
+            <rect x="44" y="82" width="54" height="36" fill="#ff4d8d"/>
+            <rect x="44" y="126" width="54" height="28" fill="#3ec6ff"/>
+            <rect x="44" y="162" width="54" height="30" fill="#ffe066"/>
+            <rect x="128" y="60" width="66" height="48" fill="#7cffb2"/>
+            <rect x="128" y="116" width="66" height="34" fill="#ff7a3e"/>
+            <rect x="128" y="158" width="66" height="34" fill="#c084ff"/>
+            <rect x="226" y="74" width="58" height="40" fill="#ffe066"/>
+            <rect x="226" y="122" width="58" height="52" fill="#ff4d8d"/>
+            <rect x="316" y="96" width="58" height="36" fill="#3ec6ff"/>
+            <rect x="316" y="140" width="58" height="48" fill="#ff7a3e"/>
+            <text x="71" y="105" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">NYC</text>
+            <text x="161" y="88" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#123">GO</text>
+            <rect x="36" y="206" width="348" height="10" fill="#2a3142"/>
+          </svg>
+        </article>
+      </div>
+
+      <div class="road" aria-hidden="true">
+        <div class="lane"></div>
+      </div>
+      <div class="tracks" aria-hidden="true">
+        <div class="rail"></div>
+        <div class="rail"></div>
+        <div class="ties"></div>
+      </div>
+
+      <div class="vehicle tesla" id="tesla" aria-hidden="true">
+        <svg viewBox="0 0 320 108">
+          <ellipse cx="162" cy="98" rx="132" ry="6" fill="rgba(20,30,40,0.22)"/>
+          <path d="M16 76 C16 68 22 62 32 60 C40 48 58 30 86 20 C112 12 156 10 188 14 C214 18 236 28 254 42 C274 48 294 54 306 62 C314 66 316 72 310 78 L22 78 C14 78 12 78 16 76 Z" fill="#f8f9fb"/>
+          <path d="M48 58 C62 36 88 20 120 14 L184 12 C212 14 236 24 254 42 L236 52 L62 58 Z" fill="#10161d"/>
+          <path d="M78 34 C104 20 146 14 180 14 C206 15 228 24 246 40 L220 46 L92 48 Z" fill="#4a6780" opacity="0.48"/>
+          <path d="M250 44 C272 50 294 56 308 64" fill="none" stroke="#d5dee6" stroke-width="1.3"/>
+          <path d="M34 62 C92 54 168 52 240 54 C272 56 296 60 308 66" fill="none" stroke="#e7edf2" stroke-width="1.3"/>
+          <path d="M280 58 C296 60 308 66 312 72 L290 72 C286 66 282 61 280 58 Z" fill="#f7f2c8"/>
+          <path d="M18 64 L32 62 L32 72 L18 72 Z" fill="#c93b34"/>
+          <rect x="132" y="64" width="26" height="2.2" rx="1.1" fill="#c5ced6"/>
+          <rect x="188" y="64" width="26" height="2.2" rx="1.1" fill="#c5ced6"/>
+          <circle cx="84" cy="80" r="18" fill="#12151a"/>
+          <circle cx="242" cy="80" r="18" fill="#12151a"/>
+          <g class="wheel">
+            <circle cx="84" cy="80" r="12.5" fill="#2a3138"/>
+            <circle cx="84" cy="80" r="5" fill="#e6ebf0"/>
+            <path d="M84 69 V91 M73 80 H95 M76.5 72.5 L91.5 87.5 M91.5 72.5 L76.5 87.5" stroke="#9aa3ad" stroke-width="1.2"/>
+          </g>
+          <g class="wheel">
+            <circle cx="242" cy="80" r="12.5" fill="#2a3138"/>
+            <circle cx="242" cy="80" r="5" fill="#e6ebf0"/>
+            <path d="M242 69 V91 M231 80 H253 M234.5 72.5 L249.5 87.5 M249.5 72.5 L234.5 87.5" stroke="#9aa3ad" stroke-width="1.2"/>
+          </g>
+          <path d="M20 76 H304" stroke="#eef2f5" stroke-width="1.2" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <div class="vehicle subway" id="subway" aria-hidden="true">
+        <svg viewBox="0 0 340 100">
+          <ellipse cx="170" cy="90" rx="140" ry="6" fill="rgba(0,0,0,0.35)"/>
+          <g>
+            <rect x="18" y="28" width="96" height="50" rx="6" fill="#c5ced6"/>
+            <rect x="118" y="28" width="96" height="50" rx="4" fill="#d5dde4"/>
+            <rect x="218" y="24" width="104" height="54" rx="8" fill="#cfd6de"/>
+            <rect x="300" y="30" width="22" height="42" rx="4" fill="#1b2430"/>
+            <circle cx="311" cy="42" r="8" fill="#f0c56a"/>
+            <text x="311" y="46" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1b2430">A</text>
+            <rect x="304" y="56" width="14" height="6" rx="1" fill="#fff4c8"/>
+            <g fill="#f0c56a">
+              <rect x="30" y="40" width="16" height="14" rx="1"/>
+              <rect x="52" y="40" width="16" height="14" rx="1"/>
+              <rect x="74" y="40" width="16" height="14" rx="1"/>
+              <rect x="130" y="40" width="16" height="14" rx="1"/>
+              <rect x="152" y="40" width="16" height="14" rx="1"/>
+              <rect x="174" y="40" width="16" height="14" rx="1"/>
+              <rect x="230" y="38" width="16" height="14" rx="1"/>
+              <rect x="252" y="38" width="16" height="14" rx="1"/>
+              <rect x="274" y="38" width="16" height="14" rx="1"/>
+            </g>
+            <rect x="18" y="70" width="304" height="6" fill="#8b959e"/>
+            <g class="wheel" data-cx="46" data-cy="80">
+              <circle cx="46" cy="80" r="8" fill="#1a1d22"/>
+              <circle cx="46" cy="80" r="3" fill="#c5ced6"/>
+            </g>
+            <g class="wheel" data-cx="92" data-cy="80">
+              <circle cx="92" cy="80" r="8" fill="#1a1d22"/>
+              <circle cx="92" cy="80" r="3" fill="#c5ced6"/>
+            </g>
+            <g class="wheel" data-cx="146" data-cy="80">
+              <circle cx="146" cy="80" r="8" fill="#1a1d22"/>
+              <circle cx="146" cy="80" r="3" fill="#c5ced6"/>
+            </g>
+            <g class="wheel" data-cx="192" data-cy="80">
+              <circle cx="192" cy="80" r="8" fill="#1a1d22"/>
+              <circle cx="192" cy="80" r="3" fill="#c5ced6"/>
+            </g>
+            <g class="wheel" data-cx="246" data-cy="80">
+              <circle cx="246" cy="80" r="8" fill="#1a1d22"/>
+              <circle cx="246" cy="80" r="3" fill="#c5ced6"/>
+            </g>
+            <g class="wheel" data-cx="292" data-cy="80">
+              <circle cx="292" cy="80" r="8" fill="#1a1d22"/>
+              <circle cx="292" cy="80" r="3" fill="#c5ced6"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="station-plaque" id="station-plaque" aria-hidden="true">
+        <span id="plaque-name">World Trade Center</span>
+      </div>
+    </section>
+
+    <section class="stop-card" id="stop-card" aria-live="polite">
+      <p class="stop-index" id="stop-index">Stop 1 of 7</p>
+      <h2 id="stop-name">Golden Gate Bridge</h2>
+      <p id="stop-note">From the Bay, now in Jersey City. I still like a clear starting point and a long view of the road ahead.</p>
+      <p class="stop-link" id="stop-link" hidden>
+        <a href="https://github.com/namratachalla" rel="noopener noreferrer">github.com/namratachalla</a>
+      </p>
+    </section>
+
+    <nav class="route" id="route" aria-label="Journey stops"></nav>
+
+    <div class="controls">
+      <button type="button" class="nav-btn" id="prev-stop">Previous</button>
+      <p class="hint" id="hint">Arrow keys, swipe, or the route bar</p>
+      <button type="button" class="nav-btn" id="next-stop">Next</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/namratachalla" rel="noopener noreferrer">github.com/namratachalla</a>
+    <p>Two rides, one person. Built to look around and keep going.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
